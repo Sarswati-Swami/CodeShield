@@ -1,4 +1,5 @@
 # CodeShield
+<<<<<<< HEAD
 
 CodeShield is a Flask application for reviewing Python and Java source code. It combines code-quality checks with security analysis, enriches findings with secure-coding guidance, and stores inspection reports in PostgreSQL.
 
@@ -71,3 +72,6 @@ git push -u origin main
 If `origin` is already configured, update it with `git remote set-url origin https://github.com/<USERNAME>/<REPOSITORY>.git` instead of adding it again.
 
 Do not add `.env` or credentials to Git. GitHub blocks individual files larger than 100 MB; use Git LFS or keep large files out of the repository.
+=======
+AI-powered code quality inspection and security vulnerability detection platform using Python, Java, RAG and PostgreSQL
+>>>>>>> 71fc49dffb6f014abfec8ab318eaba55c76815c6
