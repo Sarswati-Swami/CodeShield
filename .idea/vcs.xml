@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="$PROJECT_DIR$/knowledge_base/Code_Smells/PMD/source" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/knowledge_base/Code_Smells/Pylint/source" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/knowledge_base/Java_Guidelines/Java_Coding_Standards" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/knowledge_base/OWASP/OWASP_Application_Security_Verification" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/knowledge_base/OWASP/OWASP_Cheat_Sheets/source" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/knowledge_base/OWASP/OWASP_Top_10/source" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/knowledge_base/Python_Guidelines/OpenSSF_Python_Guide" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/knowledge_base/Python_Guidelines/Python_Documentation" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/knowledge_base/Python_Guidelines/Python_PEP8" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/knowledge_base/Secure_Coding/OWASP_Source" vcs="Git" />
+  </component>
+</project>

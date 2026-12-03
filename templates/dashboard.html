@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Code Inspection Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <header class="dashboard-header">
+
+        <h1>Unified Inspection Report</h1>
+
+        <p>Smart Code Inspection Platform</p>
+
+    </header>
+
+
+    <!-- Submitted File Information -->
+
+    <section class="report-section">
+
+        <h2>Analysis Information</h2>
+
+        <p>
+            <strong>Job ID:</strong>
+            {{ report.job_id }}
+        </p>
+
+        <p>
+            <strong>File Name:</strong>
+            {{ report.file_name }}
+        </p>
+
+        <p>
+            <strong>Language:</strong>
+            {{ report.language }}
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            {{ report.status }}
+        </p>
+
+    </section>
+
+
+    <!-- Summary Cards -->
+
+    <section class="summary-container">
+
+        <div class="summary-card">
+
+            <h3>Total Issues</h3>
+
+            <h2>{{ report.total_issues }}</h2>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <h3>Code Quality Issues</h3>
+
+            <h2>{{ report.code_quality_issues }}</h2>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <h3>Security Vulnerabilities</h3>
+
+            <h2>{{ report.security_vulnerabilities }}</h2>
+
+        </div>
+
+    </section>
+
+
+    <!-- Severity Summary -->
+
+    <section class="report-section">
+
+        <h2>Severity Summary</h2>
+
+        <div class="severity-container">
+
+            <div class="severity-card critical">
+                <h3>Critical</h3>
+                <h2>{{ report.severity_summary.get('critical', 0) }}</h2>
+            </div>
+
+            <div class="severity-card high">
+                <h3>High</h3>
+                <h2>{{ report.severity_summary.get('high', 0) }}</h2>
+            </div>
+
+            <div class="severity-card medium">
+                <h3>Medium</h3>
+                <h2>{{ report.severity_summary.get('medium', 0) }}</h2>
+            </div>
+
+            <div class="severity-card low">
+                <h3>Low</h3>
+                <h2>{{ report.severity_summary.get('low', 0) }}</h2>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Detailed Findings -->
+
+    <section class="report-section">
+
+        <h2>Detailed Findings</h2>
+
+        {% if report.findings %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Agent</th>
+                        <th>File</th>
+                        <th>Line</th>
+                        <th>Issue</th>
+                        <th>Severity</th>
+                        <th>Description</th>
+                        <th>Recommended Correction</th>
+                        <th>OWASP / CWE</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for finding in report.findings %}
+
+                    <tr>
+
+                        <td>
+                            {{ finding.agent }}
+                        </td>
+
+                        <td>
+                            {{ finding.file }}
+                        </td>
+
+                        <td>
+                            {{ finding.line if finding.line is not none else '-' }}
+                        </td>
+
+                        <td>
+                            {{ finding.issue }}
+                        </td>
+
+                        <td>
+                            {{ finding.severity }}
+                        </td>
+
+                        <td>
+                            {{ finding.description }}
+                        </td>
+
+                        <td>
+                            {{ finding.recommended_correction }}
+                        </td>
+
+                        <td>
+                            {{ finding.owasp_category or '-' }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <p>No issues were detected for this submission.</p>
+
+        {% endif %}
+
+    </section>
+
+
+    <div class="dashboard-actions">
+
+        <a href="{{ url_for('home') }}">
+            Submit Another Code File
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
