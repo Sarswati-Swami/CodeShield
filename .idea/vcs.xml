@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="VcsDirectoryMappings">
+    <mapping directory="$PROJECT_DIR$" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/knowledge_base/Code_Smells/PMD/source" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/knowledge_base/Code_Smells/Pylint/source" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/knowledge_base/Java_Guidelines/Java_Coding_Standards" vcs="Git" />
