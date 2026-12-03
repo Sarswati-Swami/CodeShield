@@ -4,3 +4,10 @@ psycopg[binary]
 python-dotenv
 sqlalchemy
 sentence-transformers
+chromadb
+radon
+pylint
+bandit
+PyMuPDF
+beautifulsoup4
+pytest

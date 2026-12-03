@@ -10,6 +10,13 @@ SEVERITY_SCORES = {
 def normalize_scanner_severity(finding):
 
     tool = finding.get("tool", "")
+    rule_id = finding.get("rule_id", "")
+
+    if (
+        rule_id in {"B608", "SQL_INJECTION_JDBC"}
+        or finding.get("cwe") == "CWE-89"
+    ):
+        return "High"
 
     # Bandit severity
     if tool == "Bandit":
