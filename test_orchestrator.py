@@ -1,10 +1,9 @@
-
 from orchestration.orchestrator import InspectionOrchestrator
 
 orchestrator = InspectionOrchestrator()
 
 result = orchestrator.inspect(
-    file_path="uploads/security_errors.py",
+    file_path="uploads/test_security.py",
     language="python"
 )
 

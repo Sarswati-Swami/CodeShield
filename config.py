@@ -1,4 +1,3 @@
-
 import os
 
 class Config:
@@ -14,3 +13,9 @@ class Config:
     )
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+
+    GEMINI_API_KEY = (
+        os.environ.get("GEMINI_API_KEY")
+        or os.environ.get("gemini_api_key")
+    )
+    GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")

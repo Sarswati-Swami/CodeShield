@@ -1,5 +1,3 @@
-
-
 SEVERITY_SCORES = {
     "Critical": 95,
     "High": 80,
@@ -10,13 +8,23 @@ SEVERITY_SCORES = {
 def normalize_scanner_severity(finding):
 
     tool = finding.get("tool", "")
-    rule_id = finding.get("rule_id", "")
+    rule_id = str(finding.get("rule_id", "")).upper()
+    vulnerability = str(
+        finding.get("vulnerability", "")
+    ).upper()
+    message = str(finding.get("message", "")).upper()
 
-    if (
-        rule_id in {"B608", "SQL_INJECTION_JDBC"}
-        or finding.get("cwe") == "CWE-89"
-    ):
-        return "High"
+    sql_injection = (
+        rule_id == "B608"
+        or "SQL_INJECTION" in rule_id
+        or "SQL INJECTION" in rule_id
+        or "CWE-89" in str(finding.get("cwe", "")).upper()
+        or "SQL INJECTION" in vulnerability
+        or "SQL INJECTION" in message
+    )
+
+    if sql_injection:
+        return "Critical"
 
     # Bandit severity
     if tool == "Bandit":

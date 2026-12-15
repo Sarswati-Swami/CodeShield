@@ -1,12 +1,12 @@
 import os
 from dotenv import load_dotenv
-from services import huggingface_config
 
 load_dotenv()
 
-HF_TOKEN = os.getenv("HF_TOKEN")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY") or os.getenv("gemini_api_key")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
-if HF_TOKEN:
-    print("Hugging Face token loaded successfully.")
+if GEMINI_API_KEY:
+    print("Gemini API key loaded successfully.")
 else:
-    print("HF_TOKEN not found in .env file.")
+    print("GEMINI_API_KEY not found in .env file.")

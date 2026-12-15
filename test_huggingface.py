@@ -1,12 +1,11 @@
 from dotenv import load_dotenv
 import os
-from huggingface_hub import whoami
 
 load_dotenv()
 
-token = os.getenv("HF_TOKEN")
+api_key = os.getenv("GEMINI_API_KEY") or os.getenv("gemini_api_key")
 
-if token:
-    print("Authenticated user:", whoami(token=token)["name"])
+if api_key:
+    print("Gemini API key loaded successfully.")
 else:
-    print("HF_TOKEN is missing.")
+    print("GEMINI_API_KEY is missing.")

@@ -1,14 +1,32 @@
+import os
 
 from sentence_transformers import SentenceTransformer
-from services import huggingface_config
+
 
 class EmbeddingService:
 
-    def __init__(self):
+    def __init__(
+        self,
+        model_name="all-MiniLM-L6-v2"
+    ):
 
-        self.model = SentenceTransformer(
-            "all-MiniLM-L6-v2"
-        )
+        # The embedding model is downloaded from Hugging Face, not Gemini.
+        # Load from the local cache so GEMINI_API_KEY is not incorrectly
+        # sent or used as an Hugging Face authentication token.
+        os.environ.setdefault("HF_HUB_OFFLINE", "1")
+        os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
+
+        try:
+            self.model = SentenceTransformer(
+                model_name,
+                local_files_only=True
+            )
+        except Exception as error:
+            raise RuntimeError(
+                f"Embedding model '{model_name}' is not available in the local "
+                "Hugging Face cache. Download it once with an internet-enabled "
+                "environment before starting the application."
+            ) from error
 
     def generate_embeddings(self, chunks):
 

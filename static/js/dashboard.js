@@ -1,55 +1,69 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const searchInput = document.getElementById("searchInput");
-    const severityFilter = document.getElementById("severityFilter");
-    const table = document.getElementById("findingsTable");
-    const noResults = document.getElementById("noResults");
+    const severityFilter =
+        document.getElementById("severityFilter");
 
-    const rows = table.querySelectorAll("tbody tr");
+    const categoryFilter =
+        document.getElementById("categoryFilter");
+
+    const findingCards =
+        document.querySelectorAll(".finding-card");
+
+    const noMatches =
+        document.getElementById("noMatches");
 
     function filterFindings() {
 
-        const searchText = searchInput.value.toLowerCase().trim();
-        const selectedSeverity = severityFilter.value.toLowerCase();
+        if (!severityFilter || !categoryFilter) {
+            return;
+        }
+
+        const selectedSeverity = severityFilter.value;
+        const selectedCategory = categoryFilter.value;
 
         let visibleCount = 0;
 
-        rows.forEach(function (row) {
+        findingCards.forEach(function (card) {
 
-            // Ignore the empty-state row
-            if (row.querySelector(".empty-message")) {
-                return;
-            }
+            const severity = card.dataset.severity;
+            const category = card.dataset.category;
 
-            const rowText = row.textContent.toLowerCase();
+            const severityMatches =
+                selectedSeverity === "all" ||
+                severity === selectedSeverity;
 
-            const badge = row.querySelector(".severity-badge");
+            const categoryMatches =
+                selectedCategory === "all" ||
+                category === selectedCategory;
 
-            const rowSeverity = badge
-                ? badge.textContent.toLowerCase().trim()
-                : "";
+            const shouldDisplay =
+                severityMatches && categoryMatches;
 
-            const matchesSearch = rowText.includes(searchText);
+            card.hidden = !shouldDisplay;
 
-            const matchesSeverity =
-                selectedSeverity === "" ||
-                rowSeverity === selectedSeverity;
-
-            if (matchesSearch && matchesSeverity) {
-                row.style.display = "";
+            if (shouldDisplay) {
                 visibleCount++;
-            } else {
-                row.style.display = "none";
             }
-
         });
 
-        noResults.hidden = visibleCount !== 0;
+        if (noMatches) {
+            noMatches.hidden = visibleCount !== 0;
+        }
     }
 
-    searchInput.addEventListener("input", filterFindings);
+    if (severityFilter) {
+        severityFilter.addEventListener(
+            "change",
+            filterFindings
+        );
+    }
 
-    severityFilter.addEventListener("change", filterFindings);
+    if (categoryFilter) {
+        categoryFilter.addEventListener(
+            "change",
+            filterFindings
+        );
+    }
 
 });

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeShield - AI Code Assistant</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/chat.css') }}">
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <header class="chat-header">
+        <div>
+            <h2>CodeShield AI Assistant</h2>
+            <p>RAG-powered Secure Coding Support</p>
+        </div>
+
+        <a href="{{ url_for('home') }}">Back to Dashboard</a>
+    </header>
+
+    <main class="chat-main">
+
+        <div class="welcome-message">
+            <h3>How can I help you today?</h3>
+            <p>Ask questions about vulnerabilities, OWASP,
+               and secure coding practices.</p>
+        </div>
+
+        <div class="suggestions">
+            <button type="button" class="suggestion">
+                What is SQL Injection?
+            </button>
+
+            <button type="button" class="suggestion">
+                How can I fix hardcoded passwords?
+            </button>
+
+            <button type="button" class="suggestion">
+                Explain authentication and authorization.
+            </button>
+
+            <button type="button" class="suggestion">
+                Show secure Python database code.
+            </button>
+        </div>
+
+        <div id="chatMessages" class="chat-messages"
+             aria-live="polite"></div>
+
+    </main>
+
+    <form id="chatForm" class="chat-input-area">
+
+        <textarea
+            id="questionInput"
+            placeholder="Ask CodeShield a question..."
+            rows="2"
+            maxlength="5000"
+            required></textarea>
+
+        <button type="submit" id="sendButton">
+            Send
+        </button>
+
+    </form>
+
+    <p class="footer-note">
+        CodeShield AI - Secure Coding Knowledge Assistant
+    </p>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/chat.js') }}"
+        data-job-id="{{ job_id or '' }}"></script>
+
+</body>
+</html>

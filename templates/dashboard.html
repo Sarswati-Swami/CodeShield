@@ -1,222 +1,246 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Code Inspection Dashboard</title>
+    <title>CodeShield | Inspection Dashboard</title>
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
-
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
 </head>
 
 <body>
 
-<div class="dashboard-container">
-
-    <header class="dashboard-header">
-
-        <h1>Unified Inspection Report</h1>
-
-        <p>Smart Code Inspection Platform</p>
-
-    </header>
-
-
-    <!-- Submitted File Information -->
-
-    <section class="report-section">
-
-        <h2>Analysis Information</h2>
-
-        <p>
-            <strong>Job ID:</strong>
-            {{ report.job_id }}
-        </p>
-
-        <p>
-            <strong>File Name:</strong>
-            {{ report.file_name }}
-        </p>
-
-        <p>
-            <strong>Language:</strong>
-            {{ report.language }}
-        </p>
-
-        <p>
-            <strong>Status:</strong>
-            {{ report.status }}
-        </p>
-
-    </section>
-
-
-    <!-- Summary Cards -->
-
-    <section class="summary-container">
-
-        <div class="summary-card">
-
-            <h3>Total Issues</h3>
-
-            <h2>{{ report.total_issues }}</h2>
-
+<header class="topbar">
+    <div class="brand">
+        <span class="brand-icon">CS</span>
+        <div>
+            <h2>CodeShield</h2>
+            <small>Smart Code Inspection Platform</small>
         </div>
-
-
-        <div class="summary-card">
-
-            <h3>Code Quality Issues</h3>
-
-            <h2>{{ report.code_quality_issues }}</h2>
-
-        </div>
-
-
-        <div class="summary-card">
-
-            <h3>Security Vulnerabilities</h3>
-
-            <h2>{{ report.security_vulnerabilities }}</h2>
-
-        </div>
-
-    </section>
-
-
-    <!-- Severity Summary -->
-
-    <section class="report-section">
-
-        <h2>Severity Summary</h2>
-
-        <div class="severity-container">
-
-            <div class="severity-card critical">
-                <h3>Critical</h3>
-                <h2>{{ report.severity_summary.get('critical', 0) }}</h2>
-            </div>
-
-            <div class="severity-card high">
-                <h3>High</h3>
-                <h2>{{ report.severity_summary.get('high', 0) }}</h2>
-            </div>
-
-            <div class="severity-card medium">
-                <h3>Medium</h3>
-                <h2>{{ report.severity_summary.get('medium', 0) }}</h2>
-            </div>
-
-            <div class="severity-card low">
-                <h3>Low</h3>
-                <h2>{{ report.severity_summary.get('low', 0) }}</h2>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- Detailed Findings -->
-
-    <section class="report-section">
-
-        <h2>Detailed Findings</h2>
-
-        {% if report.findings %}
-
-        <div class="table-container">
-
-            <table>
-
-                <thead>
-
-                    <tr>
-                        <th>Agent</th>
-                        <th>File</th>
-                        <th>Line</th>
-                        <th>Issue</th>
-                        <th>Severity</th>
-                        <th>Description</th>
-                        <th>Recommended Correction</th>
-                        <th>OWASP / CWE</th>
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                    {% for finding in report.findings %}
-
-                    <tr>
-
-                        <td>
-                            {{ finding.agent }}
-                        </td>
-
-                        <td>
-                            {{ finding.file }}
-                        </td>
-
-                        <td>
-                            {{ finding.line if finding.line is not none else '-' }}
-                        </td>
-
-                        <td>
-                            {{ finding.issue }}
-                        </td>
-
-                        <td>
-                            {{ finding.severity }}
-                        </td>
-
-                        <td>
-                            {{ finding.description }}
-                        </td>
-
-                        <td>
-                            {{ finding.recommended_correction }}
-                        </td>
-
-                        <td>
-                            {{ finding.owasp_category or '-' }}
-                        </td>
-
-                    </tr>
-
-                    {% endfor %}
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-        {% else %}
-
-        <p>No issues were detected for this submission.</p>
-
-        {% endif %}
-
-    </section>
-
-
-    <div class="dashboard-actions">
-
-        <a href="{{ url_for('home') }}">
-            Submit Another Code File
-        </a>
-
     </div>
 
-</div>
+    <span class="status">{{ data.status }}</span>
+</header>
+
+<main class="container">
+
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">DEVELOPER PORTAL</p>
+            <h1>Inspection Dashboard</h1>
+            <p>
+                Language: {{ data.language }}
+            </p>
+        </div>
+    </section>
+
+    <section class="stats-grid">
+
+        <div class="stat-card health-card">
+            <p>Code Health</p>
+            <h2>{{ data.code_health_score }}<small>/100</small></h2>
+            <div class="progress">
+                <div class="progress-fill"
+                     style="width: {{ data.code_health_score }}%">
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Findings</p>
+            <h2>{{ data.total_findings }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Security Findings</p>
+            <h2>{{ data.security_count }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Quality Issues</p>
+            <h2>{{ data.quality_count }}</h2>
+        </div>
+
+    </section>
+
+    <section class="panel">
+        <h2>Severity Distribution</h2>
+
+        <div class="severity-grid">
+            {% for severity, count in data.severity_count.items() %}
+            <div class="severity-item">
+                <span class="severity-badge {{ severity|lower }}">
+                    {{ severity }}
+                </span>
+                <strong>{{ count }}</strong>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="section-heading">
+            <div>
+                <h2>Finding Details</h2>
+                <p>Review detected security and code quality issues.</p>
+            </div>
+
+            <div class="filters">
+                <select id="severityFilter">
+                    <option value="all">All Severities</option>
+                    <option value="critical">Critical</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="security">Security</option>
+                    <option value="code quality">Code Quality</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="findingList">
+
+            {% for finding in data.findings %}
+
+            {% set agent = (finding.agent_name or '')|lower %}
+            {% if 'security' in agent or 'vulnerability' in agent %}
+                {% set category = 'Security' %}
+            {% else %}
+                {% set category = 'Code Quality' %}
+            {% endif %}
+
+            <article class="finding-card"
+                     data-severity="{{ finding.severity|lower }}"
+                     data-category="{{ category|lower }}">
+
+                <div class="finding-header">
+                    <div>
+                        <h3>{{ finding.issue_type }}</h3>
+                    </div>
+
+                    <span class="severity-badge {{ finding.severity|lower }}">
+                        {{ finding.severity }}
+                    </span>
+                </div>
+
+                <span class="category-label">{{ category }}</span>
+
+                <div class="finding-content">
+                    <h4>Description</h4>
+                    <p>{{ finding.description or "No description available." }}</p>
+
+                    <h4>Recommended Fix</h4>
+                    <p>{{ finding.recommendation or finding.recommended_solution or "No recommendation available." }}</p>
+
+
+                    {% set recommended_code = finding.recommended_code or finding.corrected_code %}
+                    {% if recommended_code %}
+                    <h4>Recommended Code</h4>
+                    <pre><code>{{ recommended_code }}</code></pre>
+                    {% else %}
+                    <h4>Recommended Code</h4>
+                    <p>Corrected code was not generated for this finding.</p>
+                    {% endif %}
+
+                    {% if finding.explanation %}
+                    <h4>Correction Explanation</h4>
+                    <p>{{ finding.explanation }}</p>
+                    {% endif %}
+
+                    {% if finding.best_practices %}
+                    <h4>Best Practices</h4>
+                    <ul>
+                        {% for practice in finding.best_practices %}
+                        <li>{{ practice }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+
+                    <h4>OWASP Reference</h4>
+                    <p>{{ finding.owasp_category or finding.remediation_owasp_reference or "Not specified." }}</p>
+                </div>
+            </article>
+
+            {% else %}
+                <p class="empty-state">No findings available for this inspection.</p>
+            {% endfor %}
+
+        </div>
+
+        <p id="noMatches" class="empty-state" hidden>
+            No findings match the selected filters.
+        </p>
+
+    </section>
+
+    <section class="panel pr-panel">
+        <p class="eyebrow">PR REVIEW RESULT</p>
+        <h2>{{ data.pr_summary.review_status or "Review pending" }}</h2>
+        <p>{{ data.pr_summary.executive_overview or "No PR summary is available." }}</p>
+
+        <div class="severity-grid">
+            <div class="severity-item">
+                <span>Code Health</span>
+                <strong>{{ data.code_health_score }}/100</strong>
+            </div>
+            <div class="severity-item">
+                <span>Total Unique Findings</span>
+                <strong>{{ data.total_findings }}</strong>
+            </div>
+            {% for severity, count in data.severity_count.items() %}
+            <div class="severity-item">
+                <span class="severity-badge {{ severity|lower }}">{{ severity }}</span>
+                <strong>{{ count }}</strong>
+            </div>
+            {% endfor %}
+        </div>
+
+        <p class="recommendation">
+            {{ data.pr_summary.merge_recommendation or
+               "Review the inspection findings before merging." }}
+        </p>
+
+        {% if data.pr_summary.prioritized_fix_list %}
+        <h4>Prioritized Fixes</h4>
+        <ol>
+            {% for fix in data.pr_summary.prioritized_fix_list %}
+            <li>
+                <strong>{{ fix.severity or "Unspecified" }} — {{ fix.issue_type or fix.finding_name or "Finding" }}</strong>
+                {% if fix.file_name %}
+                    <span>({{ fix.file_name }}{% if fix.line_number %}:{{ fix.line_number }}{% endif %})</span>
+                {% endif %}
+                {% if fix.recommendation or fix.recommended_solution %}
+                <p>{{ fix.recommendation or fix.recommended_solution }}</p>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ol>
+        {% endif %}
+    </section>
+
+    <iframe
+        class="ai-assistant-frame"
+        src="{{ url_for('chat_page', job_id=data.job_id) }}"
+        title="CodeShield AI Code Assistant"
+    ></iframe>
+
+    <section class="panel report-download-panel">
+
+        <a class="pdf-download-button"
+           href="{{ url_for('download_dashboard_pdf', job_id=data.job_id) }}">
+            Download PDF
+        </a>
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
 
 </body>
 </html>

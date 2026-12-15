@@ -15,10 +15,10 @@ from services.security_severity_service import classify_security_finding
         {"tool": "Other Scanner", "cwe": "CWE-89", "severity": "LOW"},
     ],
 )
-def test_sql_injection_is_classified_as_high(finding):
+def test_sql_injection_is_classified_as_critical(finding):
     classified = classify_security_finding(finding)
 
-    assert classified["severity"] == "High"
+    assert classified["severity"] == "Critical"
 
 
 def test_non_sql_injection_keeps_scanner_severity():

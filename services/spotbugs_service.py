@@ -3,27 +3,39 @@ import subprocess
 import os
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
-SPOTBUGS_PATH = os.getenv(
-    "SPOTBUGS_PATH",
-    str(
-        Path(__file__).resolve().parent.parent
-        / "tools"
-        / "spotbugs-4.10.5"
-        / "bin"
-        / "spotbugs.bat"
-    )
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+
+def resolve_project_path(value, fallback):
+    if value:
+        configured = Path(value)
+        if configured.is_absolute():
+            if configured.is_file():
+                return str(configured)
+        else:
+            resolved = (PROJECT_ROOT / configured).resolve()
+            if resolved.is_file():
+                return str(resolved)
+
+    if fallback.is_file():
+        return str(fallback)
+
+    return str(fallback)
+
+
+SPOTBUGS_PATH = resolve_project_path(
+    os.getenv("SPOTBUGS_PATH"),
+    PROJECT_ROOT / "tools" / "spotbugs-4.10.5" / "bin" / "spotbugs.bat"
 )
 
-FINDSECBUGS_PLUGIN = os.getenv(
-    "FINDSECBUGS_PLUGIN",
-    str(
-        Path(__file__).resolve().parent.parent
-        / "tools"
-        / "findsecbugs"
-        / "findsecbugs-plugin.jar"
-    )
+FINDSECBUGS_PLUGIN = resolve_project_path(
+    os.getenv("FINDSECBUGS_PLUGIN"),
+    PROJECT_ROOT / "tools" / "findsecbugs" / "findsecbugs-plugin-1.14.0.jar"
 )
 
 

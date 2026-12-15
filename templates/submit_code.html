@@ -16,14 +16,19 @@
 
 <div class="dashboard-container">
 
-    <header class="dashboard-header">
-        <h1>Smart Code Inspection Platform</h1>
-        <p>Code Quality Analysis and Security Vulnerability Detection</p>
-    </header>
+    <header class="topbar">
+    <div class="brand">
+        <span class="brand-icon">CS</span>
+        <div>
+            <h2>CodeShield</h2>
+            <small>Smart Code Inspection Platform</small>
+        </div>
+    </div>
+
+    <span class="status">Ready</span>
+</header>
 
     <main class="submission-container">
-
-        <h2>Submit Your Code</h2>
 
         <form action="{{ url_for('submit_code') }}"
               method="POST"
